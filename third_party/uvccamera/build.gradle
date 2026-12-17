@@ -1,0 +1,50 @@
+/*
+ * UVCCamera Android library build.
+ * Upstream copyright and license notices are retained in the source files.
+ */
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.serenegiant.uvccamera'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    ndkVersion '27.3.13750724'
+
+    defaultConfig {
+        minSdk 21
+        targetSdk 29
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
+    }
+
+    externalNativeBuild {
+        ndkBuild {
+            path file('src/main/jni/Android.mk')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    testImplementation 'junit:junit:4.13.2'
+}

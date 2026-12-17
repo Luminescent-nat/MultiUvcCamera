@@ -1,0 +1,11 @@
+.bootstrap/
+.gradle/
+.tools/
+local.properties
+**/build/
+*.iml
+.idea/
+*.keystore
+*.idsig
+docs/
+scripts/
